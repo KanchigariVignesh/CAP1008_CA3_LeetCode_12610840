@@ -1,1 +1,174 @@
+1. 2235. Add Two Integers
+int sum(int num1, int num2) {
+    int result=num1+num2;
+    return result;
+}
+
+
+
+2. 2469. Convert the Temperature
+double* convertTemperature(double celsius, int* returnSize) {
+
+    double* ans = (double*)malloc(2 * sizeof(double));
+
+    ans[0] = celsius + 273.15;
+    ans[1] = celsius * 1.80 + 32.00;
+
+    *returnSize = 2;
+
+    return ans;
+}
+
+
+3. 412. Fizz Buzz
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+char** fizzBuzz(int n, int* returnSize) {
+
+    char** answer = (char**)malloc(n * sizeof(char*));
+
+    *returnSize = n;
+
+    for (int i = 1; i <= n; i++) {
+
+        answer[i - 1] = (char*)malloc(10 * sizeof(char));
+
+        if (i % 3 == 0 && i % 5 == 0) {
+            strcpy(answer[i - 1], "FizzBuzz");
+        }
+        else if (i % 3 == 0) {
+            strcpy(answer[i - 1], "Fizz");
+        }
+        else if (i % 5 == 0) {
+            strcpy(answer[i - 1], "Buzz");
+        }
+        else {
+            sprintf(answer[i - 1], "%d", i);
+        }
+    }
+
+    return answer;
+}
+
+
+
+4. 1480. Running Sum of 1d Array
+int* runningSum(int* nums, int numsSize, int* returnSize) {
+    int* answer = (int*)malloc(numsSize * sizeof(int));
+    if (answer == NULL) {
+        *returnSize = 0;
+        return NULL;
+    }
+
+    int sum = 0;
+    for (int i = 0; i < numsSize; i++) {
+        sum += nums[i];
+        answer[i] = sum;
+    }
+
+    *returnSize = numsSize;
+    return answer;
+}
+
+
+
+5. 1672 - Richest Customer Wealth
+int maximumWealth(int** accounts, int accountsSize, int* accountsColSize) {
+    int richest = 0;
+
+    for (int i = 0; i < accountsSize; i++) {
+        int wealth = 0;
+        for (int j = 0; j < accountsColSize[i]; j++) {
+            wealth += accounts[i][j];
+        }
+        if (wealth > richest) {
+            richest = wealth;
+        }
+    }
+
+    return richest;
+}
+
+
+
+6. 1365 - How Many Numbers Are Smaller Than the Current Number
+int* smallerNumbersThanCurrent(int* nums, int numsSize, int* returnSize) {
+    int* answer = (int*)malloc(numsSize * sizeof(int));
+    if (answer == NULL) {
+        *returnSize = 0;
+        return NULL;
+    }
+
+    for (int i = 0; i < numsSize; i++) {
+        int count = 0;
+        for (int j = 0; j < numsSize; j++) {
+            if (nums[j] < nums[i]) {
+                count++;
+            }
+        }
+        answer[i] = count;
+    }
+
+    *returnSize = numsSize;
+    return answer;
+}
+
+
+7. 1295 - Find Numbers with Even Number of Digits
+int findNumbers(int* nums, int numsSize) {
+    int answer = 0;
+
+    for (int i = 0; i < numsSize; i++) {
+        int number = nums[i];
+        int digits = 0;
+
+        while (number > 0) {
+            digits++;
+            number /= 10;
+        }
+
+        if (digits % 2 == 0) {
+            answer++;
+        }
+    }
+
+    return answer;
+}
+
+
+8. 1929 - Concatenation of Array
+int* getConcatenation(int* nums, int numsSize, int* returnSize) {
+    int* answer = (int*)malloc(2 * numsSize * sizeof(int));
+    if (answer == NULL) {
+        *returnSize = 0;
+        return NULL;
+    }
+
+    for (int i = 0; i < numsSize; i++) {
+        answer[i] = nums[i];
+        answer[i + numsSize] = nums[i];
+    }
+
+    *returnSize = 2 * numsSize;
+    return answer;
+}
+
+
+9. 1512 - Number of Good Pairs
+int numIdenticalPairs(int* nums, int numsSize) {
+    int pairs = 0;
+
+    for (int i = 0; i < numsSize; i++) {
+        for (int j = i + 1; j < numsSize; j++) {
+            if (nums[i] == nums[j]) {
+                pairs++;
+            }
+        }
+    }
+
+    return pairs;
+}
+
 
